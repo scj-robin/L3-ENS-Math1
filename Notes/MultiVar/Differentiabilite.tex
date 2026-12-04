@@ -37,7 +37,7 @@ On cherche ici à étendre la notion de dérivabilité d'une fonction de $\Rbb$ 
   est donc une {\em application linéaire}, dite {\em tangente à la fonction $f$ au point $x$}.
   \item On note parfois, de façon équivalente :
   $$
-  f(x+h) - f(x) - h f'(h) = o(h)
+  f(x+h) - f(x) - h f'(x) = o(h)
   \qquad \text{où} \quad
   \lim_{h\to 0, h \neq 0} \frac{o(h)}{|h|} = 0,
   $$
@@ -503,7 +503,7 @@ $$
 \cos(\theta +t) = \cos \theta - t \sin \theta + o(|t|), \qquad 
 \sin(\theta +t) = \sin \theta + t \cos \theta + o(|t|),
 $$
-donc
+donc, en effectuant un développement limité à l'ordre 1, on obtient
 \begin{align*}
   (\rho+r) \cos(\theta +t) 
     & = (\rho+r)\left(\cos \theta - t \sin \theta + o(|t|)\right) \\
@@ -511,7 +511,7 @@ donc
     - rt \sin \theta + (\rho + r) o(|t|),
 \end{align*}
 et de même pour $(\rho+r) \sin(\theta +t)$.
-On a donc
+On a ainsi
 \begin{align*}
   f(u+h) 
   & =
@@ -532,8 +532,8 @@ On a donc
 \end{align*}
 Il reste à montrer que le reste est un $o(\|h\|)$. 
 \begin{itemize}
-  \item En prenant $\|h\| = \|h\|_\infty = \max(|r|, |t|)$, on a clairement $|t| \leq \|h\|$, donc $o(|t|) = o(\|h\|)$. 
-  \item De plus
+  \item En prenant $\|h\| = \|h\|_\infty = \max(|r|, |t|)$, on a $|t| \leq \|h\|$, donc $o(|t|) = o(\|h\|)$. 
+  \item De même, on a $|r| \leq \|h\|$, donc $o(|r|) = o(\|h\|)$, donc
   $$
   \left|\frac{rt}{\|h\|}\right| 
   \leq \frac{\|h\|^2}{\|h\|}
@@ -640,7 +640,7 @@ $$
   $$
   On a
   $$
-  J_{(\rho, \theta)}f = \left[ \begin{array}{ccc}
+  J_{(\rho, \theta)}f = \left[ \begin{array}{ccr}
       \cos \theta  & & -\rho \sin \theta  \\
       \sin \theta  & & \rho \cos \theta  
     \end{array} \right]
@@ -652,7 +652,7 @@ $$
   $$
   J_{\theta}(f \circ g) 
   = J_{(\rho(\theta), \theta)}f \cdot J_\theta g
-  = \left[ \begin{array}{ccc}
+  = \left[ \begin{array}{ccr}
       \cos \theta  & & -\rho(\theta) \sin \theta  \\
       \sin \theta  & & \rho(\theta) \cos \theta  
     \end{array} \right]

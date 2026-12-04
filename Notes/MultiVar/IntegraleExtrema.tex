@@ -99,18 +99,18 @@ La contrainte de signe pour $f$ assure que le résultat de l'intégration ne dé
 \exemple{
   Pour calculer 
   $$
-  I = \int_\Rbb e^{-x^2} \; \d x,
+  I = \int_\Rbb e^{-x^2} \; \d x \geq 0,
   $$
   on peut passer en coordonnées polaires pour calculer
   \begin{align*}
-  J 
+  J = I^2
   & = \int_\Rbb \int_\Rbb e^{-(x^2+y^2)} \; \d x \; \d y
   = \int_{\Rbb^+} \int_0^{2 \pi} e^{-\rho^2} \rho \; \d \rho \; \d \theta \\
   & = \int_{\Rbb^+} e^{-\rho^2} \rho \; \d \rho \times \int_0^{2 \pi} \d \theta 
   = \left[-\frac12 e^{-\rho^2}\right]_0^\infty \times 2 \pi \\
   & = \pi
-  \end{align*}
-  puis remarquer que $J = I^2$ pour conclure que $I = \sqrt{\pi}$.
+  \end{align*}  
+  pour conclure que $I = \sqrt{\pi}$.
 }
 
 \remark
@@ -152,15 +152,14 @@ $$
 \begin{enumerate}
   \item Si $f$ est différentiable en $x$, on a
   $$
-  f(x + h) = f(x) + \nabla_{x^*}f^\top h + o(\|h\|).
+  f(x + h) = f(x) + \nabla_x f^\top h + o(\|h\|).
   $$
   \item Un point $x$ pour lequel le gradient de $f$ est nul est appelé {\em point stationnaire} (ou {\em point critique}) de $f$ : au premier ordre, la fonction $f$ est constante au voisinage de $x$.
 \end{enumerate}
 
-
 %-------------------------------------------------------------------------------
 \begin{definition}[Matrice hessienne]
-  Soit $f : \Rbb^n \mapsto \Rbb$ différentiable en $x^*$, la matrice hessienne ('la hessienne') $f$ en $x^*$ est la matrice ayant pour éléments génériques les dérivées secondes croisées évaluées en $x^*$ : 
+  Soit $f : \Rbb^n \mapsto \Rbb$ différentiable en $x^*$, la matrice hessienne ('la hessienne') $f$ en $x^*$ est la matrice ayant pour éléments génériques les dérivées secondes croisées évaluées en $x^*$ (si elles existent) : 
   $$
   \nabla^2_{x^*}f 
   = \left[\left.\frac{\partial^2 f}{\partial x_i\partial x_j}\right|_{x^*} \right]_{1 \leq i, j \leq n}
@@ -201,7 +200,7 @@ $$
   $$
   La démonstration repose sur le développement de Taylor en 0 d'une fonction $\phi$ de $\Rbb$ dans $\Rbb$ deux fois différentiable qui vaut
   \begin{equation} \label{eq:taylor2phi}
-  \phi(t) = \phi(0) + t \phi'(0) + \frac12 \phi''(0) + o(t^2).
+  \phi(t) = \phi(0) + \phi'(0)\;t + \frac12 \phi''(0)\;t^2 + o(t^2).
   \end{equation}
   \begin{enumerate}
     \item On pose tout d'abord $h = t u$, où $u$ est un vecteur fixe et on définit la fonction 
@@ -211,7 +210,7 @@ $$
         & t & \to & x + t u
       \end{array}
     $$
-    qui vérifie
+    qui vérifie $g(0) = x$ et
     $$
     J_t g = u.
     $$
@@ -249,27 +248,27 @@ $$
       $$
       \phi''(t) 
       = \sum_{i=1}^n u_i \sum_{j=1}^n u_j f''_{ij}(g(t))
-      = u^\top \nabla_{g(t)} u.
+      = u^\top \nabla^2_{g(t)} u.
       $$
     \end{description}
     En reportant dans l'équation \eqref{eq:taylor2phi}, on obtient
     \begin{align*}
       \phi(t) 
     %       & = \phi(0) + t \phi'(0) + \frac12 t^2 \phi''(0) + o(t^2) \\
-      & = \phi(0) + t \nabla_{g(0)}f^\top u + \frac12 t^2 u^\top \nabla_{g(0)} u + o(t^2) \\
-      & = \phi(0) + \nabla_{g(0)}f^\top h + \frac12 h^\top \nabla_{g(0)} h + o(t^2)
+      & = \phi(0) + t \nabla_{g(0)}f^\top u + \frac12 t^2 u^\top \nabla^2_{g(0)} u + o(t^2) \\
+      & = \phi(0) + \nabla_{g(0)}f^\top h + \frac12 h^\top \nabla^2_{g(0)} h + o(t^2)
     \end{align*}
-    car $h = tu$, soit, en utilisant $\phi(t) = f(x)$, $\phi(0) = f(x)$ et $g(0) = x$,
+    car $h = tu$, soit, en utilisant $\phi(t) = f(x+h)$, $\phi(0) = f(x)$ et $g(0) = x$,
     $$
     f(x+h) 
-    = f(x) + \nabla_{x}f^\top h + \frac12 h^\top \nabla_{x} h + o(t^2).
+    = f(x) + \nabla_xf^\top h + \frac12 h^\top \nabla^2_x h + o(t^2).
     $$
     \item Il reste à vérifier que $o(t^2) = o(\|h\|^2)$, ce qui est vrai car $\|h\|^2 = t^2 \|u\|^2$ et $\|u\|^2$ est constante.
   \end{enumerate}
 \eproof
 
 \remark
-$f$ est deux fois différentiable en $x$ signifie que $f$ est différentiable en $x$ et que l'application $g$ de $\Rbb^k$ dans $\Rbb^k$ définie par $g(x) = \nabla_x f$ est elle-même différentiable en $x$.
+$f$ est dite deux fois différentiable en $x$ si ell est différentiable en $x$ et que l'application $g$ de $\Rbb^k$ dans $\Rbb^k$ définie par $g(x) = \nabla_x f$ est elle-même différentiable en $x$.
 
 \begin{definition}[Extremum local]
   Si $f$ est deux fois différentiable en $x$ et que son gradient y est nul : $\nabla_xf = 0$, alors
