@@ -42,7 +42,7 @@ Les théorèmes vus jusqu'à présent ne permettent pas d'étudier le dernier ca
 \end{definition}
 
 %-------------------------------------------------------------------------------
-\begin{theorem}[Poincarré-Bendixson]
+\begin{theorem}[Poincarré-Bendixson en dimension $n = 2$]
   Soit $D$ un fermé borné de $\Rbb^2$ ne contenant pas de point d'équilibre d'une ODE $\dot y = F(y)$. S'il existe une semi-orbite positive $O$ entièrement comprise dans $D$ alors l'ensemble $C$ des points limite de $O$ est une orbite périodique. Si $O$ n'est pas l'ensemble $C$, $C$ et appelé cycle limite.
 \end{theorem}
 
@@ -53,7 +53,10 @@ Le théorème dit que si une trajectoire solution de l'ODE est piégée dans une
 \paragraph*{Détermination d'un cycle.} 
 
 \begin{definition}[Hamiltionien]
-  Un hamiltionien (ou une fonction hamiltonienne) d'une ODE est une fonction $H : \Rbb^n \mapsto \Rbb$ qui reste constante le long des trajectoires solution de l'ODE.
+  Un hamiltionien (ou une fonction hamiltonienne) d'une ODE est une fonction $H : \Rbb^n \mapsto \Rbb$ qui reste constante le long des trajectoires solution de l'ODE : 
+  $$
+  \forall t \geq 0: \quad H(y(t)) = \cst.
+  $$
 \end{definition}
 
 \remark
