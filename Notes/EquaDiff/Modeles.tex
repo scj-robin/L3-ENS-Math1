@@ -208,8 +208,8 @@ $$
   \left\{\begin{array}{lllll}
                 \dot y < 0 & & (y \downarrow) & & \text{si } x < 1, \\
                 \dot y = 0 & & (y = \cst) & & \text{si } x = 1, \\
-                \dot y > 0 & & (y \uparrow) & & \text{si } x > 1,
-                \end{array}\right..
+                \dot y > 0 & & (y \uparrow) & & \text{si } x > 1.
+                \end{array}\right.
   $$
 \end{enumerate}
 $$
@@ -226,7 +226,9 @@ $$
 \end{align*}
 Les équilibres sont donnés par l'intersection 
 $$
-\Ical_1 \cap \Ical_2 = \{y = 0\}
+\Ical_1 \cap \Ical_2 
+= \{y = 0\}
+= \{(x^*, 0), x^* \in\Rbb^+\}
 $$
 
 %-------------------------------------------------------------------------------
@@ -265,7 +267,7 @@ $$
 $$
 et les vecteurs propres associés vérifient 
 \begin{description}
-  \item[pour $\lambda_1$:] 
+  \item[pour $\lambda_1 = $:] en notant $v = (s,t)$ le vecteur propre, on a :
   \begin{align*}
   \left\{\begin{array}{rcl}
       -r x^* t & = & 0 \\
@@ -276,7 +278,7 @@ et les vecteurs propres associés vérifient
     \qquad & \Rightarrow \qquad 
     v_1 = \left[\begin{array}{c} 1 \\ 0 \end{array}\right].
     \end{align*}
-  \item[pour $\lambda_2$:]
+  \item[pour $\lambda_2 = a(x^* - 1)$:]
     \begin{align*}
       \left\{\begin{array}{rcl}
           -r x^* t & = & \lambda_2 s \\
@@ -293,8 +295,8 @@ et les vecteurs propres associés vérifient
 %-------------------------------------------------------------------------------
 \paragraph*{\'Etude de stabilité.}
 \begin{description}
-  \item[$x^* > 1$ :] dans ce cas $\lambda_2 > 0$, donc le système est instable (dans la direction verticale = infectés) : si on part avec un $y_0$ faible et un $x_0 = rS_0/a > 1$ fort, le système s'éloigne du point départ avec déclenchement d'une épidémie ($x \uparrow$)
-  \item[$x^* < 1$ :] dans ce cas $\lambda_2 < 0$, donc le système est stable (dans la direction verticale = infectés) : si on part avec un $y_0$ faible et un $x_0 = rS/a < 1$ faible, le système retourne vers le un point $(x^*, 0)$ proche du point départ sans déclenchement d'une épidémie ($x \downarrow$)
+  \item[$x^* > 1$ :] dans ce cas $\lambda_2 > 0$, donc le système est instable (dans la direction verticale = infectés) : si on part avec un $y_0$ faible et un $x_0 = rS_0/a > 1$ fort, le système s'éloigne du point départ avec déclenchement d'une épidémie ($y \uparrow$)
+  \item[$x^* < 1$ :] dans ce cas $\lambda_2 < 0$, donc le système est stable (dans la direction verticale = infectés) : si on part avec un $y_0$ faible et un $x_0 = rS/a < 1$ faible, le système retourne vers le un point $(x^*, 0)$ proche du point départ sans déclenchement d'une épidémie ($y \downarrow$)
 \end{description}
 
 \dessin{
